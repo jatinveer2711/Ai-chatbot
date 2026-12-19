@@ -17,7 +17,7 @@ export const saveHistory = async (req, res) => {
     const saved = await newHistory.save(); //this line used to store the data mongodb
     res.status(201).json(saved);
   } catch (err) {
-    console.error("❌ Error saving history:", err);
+    
     res.status(500).json({ error: "Failed to save history" });
     console.log(err);
   }
