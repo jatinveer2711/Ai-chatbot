@@ -13,7 +13,7 @@ import cookieParser from 'cookie-parser';
 import cors from "cors"
 dotenv.config()
 const apps=express();
-const port=process.env.PORT ;
+const port=process.env.PORT || 5000 ;
 
 const MONGO_URL=process.env.MONGO_URI
 apps.use(cors({

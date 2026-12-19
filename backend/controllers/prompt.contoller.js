@@ -27,7 +27,7 @@ export const   sendPromt=async(req,res)=>{
             const completion =await openai.chat.completions.create({ 
                 messages:[{role:"user",content : content}], 
                 model:"openai/gpt-4o",
-                max_tokens:1000
+                max_tokens:500
             });
             const aicontent = completion.choices[0].message.content; // ai answer de rha h  
 
@@ -40,9 +40,13 @@ export const   sendPromt=async(req,res)=>{
              return res.status(200).json({reply:aicontent}) // ai ka asnwer return krre h 
 
         } catch (error){  // it is used for catch the error
-            console.log("Error in prompt: ",error)
-            return res.status(500).json({error:"something went wrong with ai response"})
+             console.error("AI error:", error.message);
+  const status = error.status || error.code || 500;
+  res.status(status).json({
+    error: status === 402
+      ? "AI credits khatam ho gaye hain, thodi der baad try karo."
+      : "Something went wrong",
 
-        }
+        })
     }
-
+}
